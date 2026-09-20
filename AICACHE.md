@@ -12,16 +12,21 @@
 
 ## 当前任务
 
-- 状态：done，官方 Komari 主程序 / Agent 已迁到 `towersip` 个人维护仓。
-- 仓库：https://github.com/towersip/komari 、https://github.com/towersip/komari-agent 、https://github.com/towersip/komari-web
-- 提交：`komari` `cc7e7b7`、`komari-agent` `00e0620`、`komari-web` `7d44921`、主题文档 `f4d3ddf`，均已推送。
-- Release 镜像：`towersip/komari` `1.5.0-fix1`、`towersip/komari-agent` `1.5.11` 已从官方最新稳定包复制资产，安装脚本可先用。
-- 验证：三个 fork 已存在；安装/自动更新/管理端 Agent 命令已改指向 `towersip`；主题页脚改为 `towersip/komari`。
-- 不做：不改 Go module path；不 bump 主题版本；不在本轮自建新二进制；未发布 Docker 到 `ghcr.io/towersip/*`。
+- 状态：done，v3.3.19 已通过 GitHub API 发布。
+- 内容：三网新版 Sparkline 悬停/点按查看每个时间段延迟；粗指针停留提示；折线区域禁止选中复制；忽略 iOS 兼容鼠标、按 rowKey 处理 pointerleave、不 capture 以免挡住滚动。
+- 提交：`d24b963` `feat: add sparkline period latency inspect and release 3.3.19`，已推送 `main`。
+- Release：https://github.com/towersip/komari-theme-Glassmorphism/releases/tag/v3.3.19 正式发布，非 draft / prerelease；tag 指向 `d24b9638d93c6a73979fd5f9c421fd2070dcb5b0`。
+- 资产：`komari-theme-Glassmorphism-build-d24b963.zip`，5,156,586 bytes，SHA-256 `20A4871882EB8DEFFA136C9E7BFA3A1825DED19395352997C9CC334891125ABE`；GitHub API digest 与下载后本地一致，包内版本 `3.3.19`，356 个条目，顶层 `komari-theme.json` / `preview.png` / `dist/`。
+- 验证：`vue-tsc --build` 与 `vite build` 通过；Node 22 下改动文件 ESLint 与 `git diff --check` 通过；系统 Chrome 三网 Sparkline Playwright 3/3 通过；zip 无 `admin-app`；本仓库 Actions 仍无 workflow run，因此未走 `Release On Version Bump`。
+- 不做：不 force-push；不给 `package.json` 加顶层 version。
 
 ## 上一任务
 
-- 状态：done，v3.3.18 已通过 GitHub API 发布。
+- 状态：done，已放弃个人维护 Komari 主程序 / Agent / 管理端，并回退昨天的主题 404 修复。
+- 主题：丢弃未提交的 v3.3.19 PWA/404 改动（`index.html` 仍注册 `/sw.js`，版本回到 `3.3.18`）；页脚和文档改回官方 `komari-monitor/komari`，不再指向个人 Komari 仓。
+- GitHub：当前 token 有 `repo` 但没有 `delete_repo`，API 删除 `towersip/komari`、`towersip/komari-agent`、`towersip/komari-web` 返回 403。需在网页 Danger Zone 手动删除。
+- 本地：删除 `项目模版/komari`、`komari-agent`、`komari-web` 克隆。
+- 保留：只维护本仓库 `towersip/komari-theme-Glassmorphism`。
 
 ## 上一任务
 
@@ -247,6 +252,12 @@
 - 不做：不把 Glassmorphism 默认主题替换混入计费 PR #604；不发布测试构建为正式 Release；不构建 Windows 包。
 
 ## 执行日志
+
+### 2026-09-20 v3.3.19 Release
+
+- README 当前版本与更新日志同步到 `v3.3.19`；提交 `d24b963` 已推送 `main`。
+- 本地构建生成 `komari-theme-Glassmorphism-build-d24b963.zip`；tag `v3.3.19` 指向该提交。
+- 因仓库 Actions 无 workflow run，使用 GitHub API 创建正式 Release 并上传 zip；下载复核 SHA-256、包内版本和顶层契约均通过。
 
 ### 2026-09-18 v3.3.18 Release
 
@@ -590,6 +601,7 @@
 
 ## 验证记录
 
+- 2026-09-20 v3.3.19 release：`vue-tsc --build`、`vite build`、`git diff --check` 通过；Node 22 下改动文件 ESLint 通过；系统 Chrome 三网 Sparkline Playwright 3/3 通过。本地 zip 顶层为 `komari-theme.json`、`preview.png`、`dist/`，包内版本 `3.3.19`，356 个条目。GitHub Release `v3.3.19` 为正式发布（非 draft / prerelease），tag / target 均为 `d24b9638d93c6a73979fd5f9c421fd2070dcb5b0`。线上 zip `komari-theme-Glassmorphism-build-d24b963.zip` 大小 5,156,586 bytes，SHA-256 `20A4871882EB8DEFFA136C9E7BFA3A1825DED19395352997C9CC334891125ABE`，与 GitHub digest 及本地下载复核一致。本仓库 Actions 仍无 workflow run。
 - 2026-09-18 v3.3.17 release：`vue-tsc --build`、`vite build`、`git diff --check` 通过；本地 zip 顶层为 `komari-theme.json`、`preview.png`、`dist/`，包内版本 `3.3.17`，353 个条目。GitHub Release `v3.3.17` 为正式发布（非 draft / prerelease），tag / target 均为 `38e9db22178f120efeb434f2a3488d2f04b7adea`。线上 zip `komari-theme-Glassmorphism-build-38e9db2.zip` 大小 5,149,298 bytes，SHA-256 `D96435651B4F28812A088123786314315110E26E2BC5B2AF5B9ABE20B9767FD2`，与 GitHub digest 及本地下载复核一致。本仓库 Actions 仍无 workflow run。
 - 2026-09-17 v3.3.12 三网延迟：`vue-tsc --build` 通过；`git diff --check` 通过；本机 `http://localhost:5173/` 默认关闭时首页卡片仍只有延迟/丢包，无 `[data-three-net-ping]`。实时 `node.ping` 已写入 store。开启态需管理员在主题设置打开开关并选择最多 3 个任务后验证。`bun run lint` 因本机 Bun/Node 缺少 `Object.groupBy` 未作为通过证据。
 - 2026-07-14 v3.1.4 Issue #18 release：`bun run lint`、`bun run build`、`git diff --check` 通过；发布提交 `91c9b06` 已推送 `main`，Actions run `#29312369165`（#49）成功，tag / Release target 均为完整提交 `91c9b06fc5c4b5ee2636dc18779861186806abd7`，Issue #18 已关闭。线上 zip `komari-theme-Glassmorphism-build-91c9b06.zip` 大小 5,114,852 bytes，SHA-256 `f8b4c9b6f61cc66d755d7a612357d16d1d2774f9494b9b0c3ce87e572ee5da9b`，下载复核顶层结构 `komari-theme.json`、`preview.png`、`dist/`，包内版本 `3.1.4`。构建仍只有既有 `@vueuse/core` PURE 注释与 `globe` 大 chunk 警告。
